@@ -1,6 +1,5 @@
 "use client";
 import React, { useRef } from "react";
-import dayjs from "dayjs";
 import {
   HeroSection,
   About,
@@ -9,9 +8,10 @@ import {
   Education,
 } from "@/components";
 import heroImage from "../../public/hero-image.png";
-import clearabee from "../../public/clearabee.jpg";
-import selfEmployed from "../../public/self-employed.jpg";
-import nau from "../../public/nau.png";
+import { experience } from "@/data/experience";
+import { skills } from "@/data/skills";
+import { additionalInfo, education, languages } from "@/data/education";
+import { about } from "@/data/about";
 
 export default function Home() {
   const aboutRef: React.Ref<HTMLDivElement> = useRef(null);
@@ -22,10 +22,11 @@ export default function Home() {
   return (
     <>
       <div className="container px-5 flex flex-col mx-auto gap-24 mb-20">
-        <div className="lg:mb-20">
+        <div>
           <HeroSection
             name="Ivan Bilan"
-            subheading="and I'm a Software Developer."
+            subheading="and I'm a Full Stack Developer"
+            content="Building and improving web and mobile applications, scalable backend services and high-performance APIs using React, TypeScript, Node.js and AWS."
             image={heroImage}
             buttons={[
               {
@@ -109,87 +110,29 @@ export default function Home() {
 
         <div ref={aboutRef}>
           <About
-            heading="About Ivan Bilan"
-            content="I have over 3 years of experience building web and mobile applications. I am passionate about delivering high-quality solutions for complex tasks, and constantly improving my skills. I'm always exploring and learning new, trending technologies to ensure my work remains cutting-edge and impactful."
+            heading="About Me"
+            content={about.content}
+            highlights={about.highlights}
           />
         </div>
 
         <div ref={experienceRef}>
           <Experience
-            heading="Experience"
-            positions={[
-              {
-                company: "Clearabee",
-                title: "Software Developer",
-                from: dayjs("2023-01-23"),
-                to: dayjs(),
-                description:
-                  "Created and maintained multiple web and mobile applications. Deployed, and debugged project infrastructure using AWS services like Lambda, S3, CloudWatch, SNS, SQS. Ensured scalability and performance optimization for the projects.",
-                image: {
-                  width: 150,
-                  height: 150,
-                  src: clearabee,
-                  alt: "Clearabee",
-                },
-              },
-              {
-                company: "Self-employed",
-                title: "Front End Developer",
-                from: dayjs("2022-02-01"),
-                to: dayjs("2022-11-30"),
-                description:
-                  "Communicated effectively with clients to gather requirements, provide updates, and ensure satisfaction with the final deliverables. Managed version control using Git.",
-                image: {
-                  width: 150,
-                  height: 150,
-                  src: selfEmployed,
-                  alt: "Self-employed",
-                },
-              },
-            ]}
+            heading="Professional Experience"
+            positions={experience}
           />
         </div>
 
         <div ref={skillsRef}>
-          <Skills
-            heading="Skills"
-            skills={[
-              "React",
-              "TypeScript",
-              "JavaScript",
-              "AWS",
-              "Next.JS",
-              "React Native",
-              "HTML",
-              "CSS",
-              "TailWind CSS",
-              "Node.js",
-              "Git",
-              "WordPress",
-              "SQL",
-              "RESTful APIs",
-              "Agile",
-            ]}
-          />
+          <Skills heading="Technical Skills" categories={skills} />
         </div>
 
         <div ref={educationRef}>
           <Education
-            heading="Education"
-            education={[
-              {
-                title: "Bachelor of Science in Cybersecurity",
-                university: "National Aviation University",
-                from: dayjs("2021-09-01"),
-                to: dayjs("2025-04-01"),
-                image: {
-                  width: 100,
-                  height: 100,
-                  src: nau,
-                  alt: "National Aviation University",
-                },
-              },
-            ]}
+            heading="Education & Background"
+            education={education}
+            languages={languages}
+            additionalInfo={additionalInfo}
           />
         </div>
       </div>
